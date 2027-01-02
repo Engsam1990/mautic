@@ -7,6 +7,7 @@ namespace Mautic\Migrations;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\DBAL\Schema\Schema;
 use Mautic\CoreBundle\Doctrine\PreUpAssertionMigration;
+use Mautic\EmailBundle\Entity\Stat;
 
 final class Version20261222120000 extends PreUpAssertionMigration
 {
@@ -127,7 +128,7 @@ final class Version20261222120000 extends PreUpAssertionMigration
 
     private function getTableName(): string
     {
-        return "{$this->prefix}email_stats";
+        return $this->getPrefixedTableName(Stat::TABLE_NAME);
     }
 
     private function getIndexName(string $name): string

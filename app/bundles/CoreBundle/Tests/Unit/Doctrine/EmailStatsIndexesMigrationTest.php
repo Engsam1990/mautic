@@ -8,6 +8,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\Exception\SkipMigration;
 use Mautic\Migrations\Version20261222120000;
 use PHPUnit\Framework\TestCase;
@@ -136,13 +137,13 @@ final class EmailStatsIndexesMigrationTest extends TestCase
     {
         $schema = new Schema();
         $table  = $schema->createTable($prefix.'email_stats');
-        $table->addColumn('id', 'bigint');
-        $table->addColumn('email_id', 'integer', ['notnull' => false]);
-        $table->addColumn('list_id', 'integer', ['notnull' => false]);
-        $table->addColumn('date_read', 'datetime', ['notnull' => false]);
-        $table->addColumn('is_read', 'boolean');
-        $table->addColumn('is_failed', 'boolean');
-        $table->addColumn('date_sent', 'datetime', ['notnull' => false]);
+        $table->addColumn('id', Types::BIGINT);
+        $table->addColumn('email_id', Types::INTEGER, ['notnull' => false]);
+        $table->addColumn('list_id', Types::INTEGER, ['notnull' => false]);
+        $table->addColumn('date_read', Types::DATETIME_MUTABLE, ['notnull' => false]);
+        $table->addColumn('is_read', Types::BOOLEAN);
+        $table->addColumn('is_failed', Types::BOOLEAN);
+        $table->addColumn('date_sent', Types::DATETIME_MUTABLE, ['notnull' => false]);
         $table->setPrimaryKey(['id']);
 
         foreach ($indexes as $name => $columns) {
